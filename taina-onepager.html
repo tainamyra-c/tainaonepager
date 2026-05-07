@@ -1,0 +1,619 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tainá Myra — Senior UX/UI Designer</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=DM+Sans:wght@300;400;500&family=Bebas+Neue&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --coral: #FF6B6B;
+    --tangerine: #FF9A5C;
+    --lemon: #FFE566;
+    --mint: #7FFFD4;
+    --orchid: #DA8FFF;
+    --sky: #87CEEB;
+    --deep: #0D0A1A;
+    --ink: #1A1030;
+    --cream: #FFF8F0;
+    --glass: rgba(255,255,255,0.06);
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: var(--deep);
+    color: var(--cream);
+    font-family: 'DM Sans', sans-serif;
+    min-height: 100vh;
+    overflow-x: hidden;
+    cursor: none;
+  }
+
+  /* CUSTOM CURSOR */
+  .cursor {
+    position: fixed;
+    width: 12px; height: 12px;
+    border-radius: 50%;
+    background: var(--orchid);
+    pointer-events: none;
+    z-index: 9999;
+    mix-blend-mode: screen;
+    transition: transform 0.15s ease;
+    box-shadow: 0 0 20px var(--orchid), 0 0 40px var(--orchid);
+  }
+  .cursor-trail {
+    position: fixed;
+    width: 30px; height: 30px;
+    border: 1.5px solid var(--mint);
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 9998;
+    transition: all 0.3s ease;
+    opacity: 0.5;
+  }
+
+  /* NOISE OVERLAY */
+  body::before {
+    content: '';
+    position: fixed; inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 1000;
+    opacity: 0.4;
+  }
+
+  /* HERO */
+  .hero {
+    position: relative;
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    overflow: hidden;
+  }
+
+  /* BACKGROUND BLOBS */
+  .blob {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(80px);
+    opacity: 0.25;
+    animation: drift 10s ease-in-out infinite alternate;
+  }
+  .blob-1 { width: 500px; height: 500px; background: var(--orchid); top: -100px; left: -100px; animation-delay: 0s; }
+  .blob-2 { width: 400px; height: 400px; background: var(--coral); top: 300px; right: -80px; animation-delay: 2s; }
+  .blob-3 { width: 350px; height: 350px; background: var(--mint); bottom: -50px; left: 30%; animation-delay: 4s; }
+  .blob-4 { width: 250px; height: 250px; background: var(--lemon); top: 50%; left: 50%; animation-delay: 1s; }
+
+  @keyframes drift {
+    from { transform: translate(0, 0) scale(1); }
+    to { transform: translate(30px, -20px) scale(1.08); }
+  }
+
+  /* LEFT PANEL */
+  .left-panel {
+    position: relative;
+    z-index: 10;
+    padding: 70px 60px 70px 80px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    border-right: 1px solid rgba(255,255,255,0.08);
+  }
+
+  .eyebrow {
+    font-family: 'Bebas Neue', sans-serif;
+    letter-spacing: 0.35em;
+    font-size: 11px;
+    color: var(--mint);
+    opacity: 0.8;
+    text-transform: uppercase;
+    animation: fadeUp 0.8s ease both;
+  }
+
+  .name-block {
+    margin-top: 40px;
+    animation: fadeUp 0.9s ease 0.1s both;
+  }
+
+  .name-first {
+    font-family: 'Playfair Display', serif;
+    font-size: 88px;
+    font-weight: 900;
+    line-height: 0.9;
+    background: linear-gradient(135deg, var(--cream) 0%, var(--orchid) 60%, var(--coral) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .name-last {
+    font-family: 'Playfair Display', serif;
+    font-size: 88px;
+    font-weight: 400;
+    font-style: italic;
+    line-height: 0.9;
+    color: var(--cream);
+    opacity: 0.9;
+  }
+
+  .title-line {
+    margin-top: 28px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 13px;
+    font-weight: 300;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--tangerine);
+    animation: fadeUp 1s ease 0.2s both;
+  }
+
+  /* DIVIDER */
+  .divider {
+    width: 60px; height: 1px;
+    background: linear-gradient(90deg, var(--orchid), transparent);
+    margin: 40px 0;
+    animation: expand 1.2s ease 0.4s both;
+  }
+  @keyframes expand { from { width: 0; } to { width: 60px; } }
+
+  /* BIO */
+  .bio {
+    font-size: 15px;
+    line-height: 1.8;
+    color: rgba(255,248,240,0.7);
+    max-width: 380px;
+    animation: fadeUp 1s ease 0.3s both;
+  }
+
+  .bio em {
+    font-style: normal;
+    color: var(--mint);
+    font-weight: 500;
+  }
+
+  /* FLAGS */
+  .flags {
+    display: flex;
+    gap: 10px;
+    margin-top: 32px;
+    animation: fadeUp 1s ease 0.5s both;
+  }
+  .flag-chip {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    padding: 6px 14px;
+    border: 1px solid rgba(255,255,255,0.12);
+    border-radius: 100px;
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0.05em;
+    background: var(--glass);
+    backdrop-filter: blur(10px);
+    color: var(--cream);
+    opacity: 0.85;
+  }
+
+  /* BOTTOM LEFT */
+  .contact-strip {
+    margin-top: auto;
+    padding-top: 50px;
+    animation: fadeUp 1s ease 0.7s both;
+  }
+  .contact-label {
+    font-size: 10px;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--orchid);
+    opacity: 0.6;
+    margin-bottom: 10px;
+  }
+  .contact-link {
+    font-size: 14px;
+    color: var(--cream);
+    text-decoration: none;
+    opacity: 0.8;
+    display: block;
+    line-height: 1.9;
+    transition: color 0.2s;
+  }
+  .contact-link:hover { color: var(--mint); }
+
+  /* RIGHT PANEL */
+  .right-panel {
+    position: relative;
+    z-index: 10;
+    padding: 70px 80px 70px 60px;
+    display: flex;
+    flex-direction: column;
+    gap: 40px;
+  }
+
+  /* SKILLS CLUSTER */
+  .section-label {
+    font-size: 10px;
+    letter-spacing: 0.35em;
+    text-transform: uppercase;
+    color: var(--orchid);
+    opacity: 0.6;
+    margin-bottom: 16px;
+  }
+
+  .skill-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+
+  .skill-card {
+    background: var(--glass);
+    border: 1px solid rgba(255,255,255,0.07);
+    border-radius: 16px;
+    padding: 20px;
+    backdrop-filter: blur(12px);
+    transition: border-color 0.3s, transform 0.3s;
+    animation: fadeUp 1s ease calc(0.4s + var(--i) * 0.08s) both;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .skill-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, var(--glow-a), var(--glow-b));
+    opacity: 0.7;
+  }
+
+  .skill-card:hover {
+    border-color: rgba(255,255,255,0.18);
+    transform: translateY(-3px);
+  }
+
+  .skill-icon { font-size: 24px; margin-bottom: 10px; }
+  .skill-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--cream);
+    margin-bottom: 5px;
+  }
+  .skill-desc {
+    font-size: 11px;
+    line-height: 1.5;
+    color: rgba(255,248,240,0.5);
+    font-weight: 300;
+  }
+
+  /* SURREAL MIDDLE ELEMENT */
+  .surreal-quote {
+    position: relative;
+    padding: 28px 32px;
+    border-left: 2px solid var(--orchid);
+    background: linear-gradient(135deg, rgba(218,143,255,0.08), rgba(127,255,212,0.04));
+    border-radius: 0 20px 20px 0;
+    animation: fadeUp 1s ease 0.6s both;
+  }
+
+  .quote-text {
+    font-family: 'Playfair Display', serif;
+    font-size: 18px;
+    font-style: italic;
+    line-height: 1.6;
+    color: var(--cream);
+    opacity: 0.9;
+  }
+
+  .quote-author {
+    font-size: 11px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--mint);
+    opacity: 0.6;
+    margin-top: 12px;
+  }
+
+  /* VIBES ROW */
+  .vibes-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    animation: fadeUp 1s ease 0.8s both;
+  }
+
+  .vibe-tag {
+    padding: 7px 16px;
+    border-radius: 100px;
+    font-size: 12px;
+    font-weight: 500;
+    border: 1px solid;
+    letter-spacing: 0.04em;
+    transition: transform 0.2s;
+    cursor: default;
+  }
+  .vibe-tag:hover { transform: scale(1.05) rotate(-1deg); }
+
+  .vibe-tag.orchid { color: var(--orchid); border-color: var(--orchid); background: rgba(218,143,255,0.08); }
+  .vibe-tag.mint { color: var(--mint); border-color: var(--mint); background: rgba(127,255,212,0.08); }
+  .vibe-tag.coral { color: var(--coral); border-color: var(--coral); background: rgba(255,107,107,0.08); }
+  .vibe-tag.lemon { color: var(--lemon); border-color: var(--lemon); background: rgba(255,229,102,0.08); }
+  .vibe-tag.tangerine { color: var(--tangerine); border-color: var(--tangerine); background: rgba(255,154,92,0.08); }
+
+  /* FLOATING STARS / PARTICLES */
+  .particles {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 5;
+    overflow: hidden;
+  }
+  .star {
+    position: absolute;
+    width: 2px; height: 2px;
+    background: var(--cream);
+    border-radius: 50%;
+    animation: twinkle var(--dur) ease-in-out infinite alternate;
+    opacity: 0;
+  }
+  @keyframes twinkle {
+    from { opacity: 0; transform: scale(0.5); }
+    to { opacity: var(--op); transform: scale(1.5); }
+  }
+
+  /* DECORATIVE ARCH */
+  .arch-container {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 4;
+    pointer-events: none;
+  }
+  .arch-svg { opacity: 0.07; }
+
+  /* BOTTOM BAND */
+  .bottom-band {
+    position: relative;
+    z-index: 10;
+    background: rgba(255,255,255,0.03);
+    border-top: 1px solid rgba(255,255,255,0.07);
+    padding: 20px 80px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .bottom-text {
+    font-size: 11px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: rgba(255,248,240,0.3);
+  }
+
+  .bottom-dots {
+    display: flex; gap: 8px;
+  }
+  .dot {
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    animation: pulse 2s ease-in-out infinite;
+  }
+  .dot:nth-child(1) { background: var(--orchid); animation-delay: 0s; }
+  .dot:nth-child(2) { background: var(--coral); animation-delay: 0.3s; }
+  .dot:nth-child(3) { background: var(--mint); animation-delay: 0.6s; }
+  @keyframes pulse {
+    0%, 100% { opacity: 0.4; transform: scale(1); }
+    50% { opacity: 1; transform: scale(1.4); }
+  }
+
+  /* ANIMATIONS */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* AI BADGE */
+  .ai-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 18px;
+    background: linear-gradient(135deg, rgba(218,143,255,0.15), rgba(127,255,212,0.1));
+    border: 1px solid rgba(218,143,255,0.3);
+    border-radius: 100px;
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--orchid);
+    animation: fadeUp 1s ease 0.9s both;
+    margin-top: 8px;
+    width: fit-content;
+  }
+  .ai-badge::before {
+    content: '';
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    background: var(--mint);
+    animation: pulse 1.5s ease-in-out infinite;
+    box-shadow: 0 0 8px var(--mint);
+  }
+
+  @media print {
+    body { cursor: auto; }
+    .cursor, .cursor-trail, .particles { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<div class="cursor" id="cursor"></div>
+<div class="cursor-trail" id="trail"></div>
+
+<!-- Particles -->
+<div class="particles" id="particles"></div>
+
+<!-- Blobs -->
+<div class="blob blob-1"></div>
+<div class="blob blob-2"></div>
+<div class="blob blob-3"></div>
+<div class="blob blob-4"></div>
+
+<!-- Decorative arch -->
+<div class="arch-container">
+  <svg class="arch-svg" width="800" height="800" viewBox="0 0 800 800" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <circle cx="400" cy="400" r="380" stroke="white" stroke-width="1"/>
+    <circle cx="400" cy="400" r="300" stroke="white" stroke-width="0.5"/>
+    <circle cx="400" cy="400" r="200" stroke="white" stroke-width="0.5"/>
+    <line x1="400" y1="20" x2="400" y2="780" stroke="white" stroke-width="0.5"/>
+    <line x1="20" y1="400" x2="780" y2="400" stroke="white" stroke-width="0.5"/>
+    <line x1="131" y1="131" x2="669" y2="669" stroke="white" stroke-width="0.3"/>
+    <line x1="669" y1="131" x2="131" y2="669" stroke="white" stroke-width="0.3"/>
+  </svg>
+</div>
+
+<div class="hero">
+  <!-- LEFT -->
+  <div class="left-panel">
+    <div>
+      <div class="eyebrow">Virtual and real world explorer</div>
+
+      <div class="name-block">
+        <div class="name-first">Tainá</div>
+        <div class="name-last">Myra</div>
+      </div>
+
+      <div class="title-line">Senior UX / UI Designer · Product</div>
+
+      <div class="divider"></div>
+
+      <div class="bio">
+        I design with empathy, curiosity, and a slight obsession with <em>why people do what they do.</em> Born in Brazil, living the Sevillana life — my work lives between research and reality, between pixels and people.<br><br>
+        I speak fluent <em>user journey</em> and <em>drag queen realness.</em> Currently falling in love with what <em>AI can build, dream, and become.</em>
+      </div>
+
+      <div class="flags">
+        <div class="flag-chip">🇧🇷 Brasileira</div>
+        <div class="flag-chip">🇪🇸 Sevilla</div>
+        <div class="flag-chip">🎤 Bad Bunny</div>
+        <div class="flag-chip">👑 Drag culture</div>
+      </div>
+
+      <div class="ai-badge">Currently obsessed with AI</div>
+    </div>
+
+    <div class="contact-strip">
+      <div class="contact-label">Get in touch</div>
+      <a href="mailto:taina.myra@dentsu.com" class="contact-link">taina.myra@dentsu.com</a>
+      <a href="https://linkedin.com/in/tainamyra" class="contact-link">linkedin.com/in/tainamyra</a>
+    </div>
+  </div>
+
+  <!-- RIGHT -->
+  <div class="right-panel">
+
+    <div>
+      <div class="section-label">What I do</div>
+      <div class="skill-grid">
+        <div class="skill-card" style="--i:0; --glow-a: #DA8FFF; --glow-b: #87CEEB;">
+          <div class="skill-icon">🔬</div>
+          <div class="skill-name">UX Research</div>
+          <div class="skill-desc">Discovery, interviews, usability tests, synthesis. I find the truth users don't say.</div>
+        </div>
+        <div class="skill-card" style="--i:1; --glow-a: #7FFFD4; --glow-b: #87CEEB;">
+          <div class="skill-icon">🗺️</div>
+          <div class="skill-name">Product Design</div>
+          <div class="skill-desc">Strategy-first design. Flows, IA, wireframes — connecting dots that matter.</div>
+        </div>
+        <div class="skill-card" style="--i:2; --glow-a: #FF9A5C; --glow-b: #FF6B6B;">
+          <div class="skill-icon">✦</div>
+          <div class="skill-name">UI & Systems</div>
+          <div class="skill-desc">Screens, components, design systems. Pixel precision with human warmth.</div>
+        </div>
+        <div class="skill-card" style="--i:3; --glow-a: #FFE566; --glow-b: #DA8FFF;">
+          <div class="skill-icon">🤖</div>
+          <div class="skill-name">AI-Native Design</div>
+          <div class="skill-desc">Designing for and with AI. Prompting, building, imagining what comes next.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="surreal-quote">
+      <div class="quote-text">"Design is the space between what exists<br>and what should have always been there."</div>
+      <div class="quote-author">— someone, somewhere</div>
+    </div>
+
+    <div>
+      <div class="section-label">My universe</div>
+      <div class="vibes-row">
+        <span class="vibe-tag orchid">LGBTQIA+ culture</span>
+        <span class="vibe-tag mint">UX Research</span>
+        <span class="vibe-tag coral">Proud latina</span>
+        <span class="vibe-tag lemon">Saudade sempre</span>
+        <span class="vibe-tag tangerine">Empathy</span>
+        <span class="vibe-tag orchid">Surrealism</span>
+        <span class="vibe-tag mint">EDM</span>
+        <span class="vibe-tag coral">Doing my best</span>
+        <span class="vibe-tag sky">User Centric Design</span>
+        <span class="vibe-tag tangerine">Collaboration</span>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- BOTTOM BAND -->
+<div class="bottom-band">
+  <div class="bottom-text">Tainá Myra · Senior UX/UI Designer · 2026</div>
+  <div class="bottom-dots">
+    <div class="dot"></div>
+    <div class="dot"></div>
+    <div class="dot"></div>
+  </div>
+  <div class="bottom-text">Brasil · España · Remote</div>
+</div>
+
+<script>
+  // Cursor
+  const cursor = document.getElementById('cursor');
+  const trail = document.getElementById('trail');
+  document.addEventListener('mousemove', e => {
+    cursor.style.left = e.clientX - 6 + 'px';
+    cursor.style.top = e.clientY - 6 + 'px';
+    setTimeout(() => {
+      trail.style.left = e.clientX - 15 + 'px';
+      trail.style.top = e.clientY - 15 + 'px';
+    }, 80);
+  });
+
+  // Stars
+  const container = document.getElementById('particles');
+  for (let i = 0; i < 60; i++) {
+    const s = document.createElement('div');
+    s.className = 'star';
+    s.style.cssText = `
+      left: ${Math.random()*100}%;
+      top: ${Math.random()*100}%;
+      --dur: ${2 + Math.random()*4}s;
+      --op: ${0.2 + Math.random()*0.6};
+      animation-delay: ${Math.random()*5}s;
+      width: ${1 + Math.random()*2}px;
+      height: ${1 + Math.random()*2}px;
+    `;
+    container.appendChild(s);
+  }
+
+  // Hover glow on skill cards
+  document.querySelectorAll('.skill-card').forEach(card => {
+    card.addEventListener('mouseenter', () => {
+      card.style.boxShadow = `0 0 30px rgba(218,143,255,0.15)`;
+    });
+    card.addEventListener('mouseleave', () => {
+      card.style.boxShadow = 'none';
+    });
+  });
+</script>
+</body>
+</html>
